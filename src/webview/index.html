@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src 'nonce-{{nonce}}';" />
+  <link href="{{styleUri}}" rel="stylesheet" />
+  <title>Problem Matcher Builder</title>
+</head>
+<body>
+  <!-- Case-file header: the status tag IS the validity indicator -->
+  <header class="case-header">
+    <div class="case-id">
+      <span class="case-brand-dot"></span>
+      <span class="case-hash">MATCHER&nbsp;#001</span>
+      <span class="case-sep">—</span>
+      <span class="case-status" id="caseStatus" data-status="draft">DRAFT</span>
+    </div>
+    <div class="case-meta">assigned: codefront-studio · builder</div>
+  </header>
+
+  <main class="grid">
+    <!-- LEFT COLUMN: input + pattern -->
+    <section class="col col-left">
+      <div class="block">
+        <div class="kicker">SAMPLE OUTPUT</div>
+        <p class="hint">Paste a few error lines from your tool exactly as they appear in the terminal.</p>
+        <textarea id="sampleInput" class="mono input-area" spellcheck="false"
+          placeholder="src/app.ts:12:5: error: 'foo' is not defined&#10;src/util.ts:3:1: warning: unused import"></textarea>
+      </div>
+
+      <div class="block">
+        <div class="kicker">PATTERN</div>
+        <p class="hint">A regular expression matched against each line. Wrap the parts you want to extract in <code>( )</code>.</p>
+        <div class="regex-row">
+          <span class="regex-delim">/</span>
+          <input id="regexInput" class="mono regex-input" spellcheck="false" type="text"
+            placeholder="^(.+):(\d+):(\d+): (error|warning): (.+)$" />
+          <span class="regex-delim">/</span>
+        </div>
+        <div id="regexError" class="regex-error" hidden></div>
+      </div>
+
+      <div class="block">
+        <div class="kicker">MATCH PREVIEW</div>
+        <p class="hint">Your pasted output, with capture groups painted on. Click a highlight to assign what it is.</p>
+        <div id="matchPreview" class="match-preview mono" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: group mapping + options + output -->
+    <section class="col col-right">
+      <div class="block">
+        <div class="kicker">CAPTURE GROUPS</div>
+        <p class="hint">Tag each group so VS Code knows which part is the file, line, message, and so on. <span class="req">message is required</span>.</p>
+        <div id="groupList" class="group-list"></div>
+      </div>
+
+      <div class="block">
+        <div class="kicker">OPTIONS</div>
+        <div class="options">
+          <label class="opt">
+            <span class="opt-label">Owner</span>
+            <input id="ownerInput" class="mono opt-input" type="text" value="external" spellcheck="false" />
+          </label>
+          <label class="opt">
+            <span class="opt-label">File location</span>
+            <select id="fileLocationInput" class="opt-input">
+              <option value="relative">relative</option>
+              <option value="absolute">absolute</option>
+              <option value="autoDetect">autoDetect</option>
+            </select>
+          </label>
+          <label class="opt">
+            <span class="opt-label">Default severity</span>
+            <select id="severityInput" class="opt-input">
+              <option value="">(none)</option>
+              <option value="error">error</option>
+              <option value="warning">warning</option>
+              <option value="info">info</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="block block-output">
+        <div class="kicker output-kicker">
+          <span>GENERATED JSON</span>
+          <div class="output-actions">
+            <button id="copyBtn" class="btn" disabled>Copy</button>
+            <button id="insertBtn" class="btn btn-accent" disabled>Insert into open file</button>
+          </div>
+        </div>
+        <pre id="output" class="output mono"><code id="outputCode"></code></pre>
+        <div id="outputEmpty" class="output-empty">
+          Tag a <strong>message</strong> group above to generate a matcher.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+/* style.css — "Case File" theme.
+ *
+ * Structure derives from VS Code theme variables so the panel is at home in any
+ * theme (light or dark). The CodeFront brand rides on top as constants: the
+ * amber accent, the monospace issue-tracker metadata, and the DRAFT/RESOLVED
+ * status semantics — these stay fixed regardless of the user's theme.
+ */
+
+:root {
+  /* Brand constants — do not derive these from the theme.
+     Corrected against the live site: sky-blue is the PRIMARY accent, amber is
+     the sparing SECONDARY (status-pill) accent. */
+  --cf-blue: #8fd3f4;          /* primary brand accent — active / focus / DRAFT */
+  --cf-blue-deep: #4c9aff;     /* stronger blue for text on light backgrounds */
+  --cf-amber: #e5a445;         /* secondary — status pills only (IN PROGRESS style) */
+  --cf-green: #3fb950;         /* RESOLVED / valid */
+  --cf-red: #f14c4c;           /* error / no match */
+  --cf-grid: rgba(120, 170, 210, 0.06);  /* faint blueprint grid, brand motif */
+
+  /* Capture-group highlight palette. Distinct, theme-independent, readable on
+     both light and dark editor backgrounds (used at low alpha). */
+  --grp-1: #4c9aff;
+  --grp-2: #b083f0;
+  --grp-3: #3fb950;
+  --grp-4: #e5a445;
+  --grp-5: #ec6a5e;
+  --grp-6: #56c1d6;
+  --grp-7: #d98cc3;
+  --grp-8: #9db558;
+
+  --radius: 4px;
+  --hairline: var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  /* Faint blueprint grid — the brand's signature backdrop, kept very subtle so
+     it reads on dark themes and all but disappears on light ones. */
+  background-image:
+    linear-gradient(var(--cf-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cf-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size, 13px);
+  line-height: 1.5;
+}
+
+.mono {
+  font-family: var(--vscode-editor-font-family, "SF Mono", Menlo, Consolas, monospace);
+  font-size: var(--vscode-editor-font-size, 13px);
+}
+
+/* ---- Case-file header ------------------------------------------------------ */
+
+.case-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--hairline);
+  flex-wrap: wrap;
+}
+
+.case-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.case-hash {
+  color: var(--vscode-foreground);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.case-brand-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--cf-amber);
+  border-radius: 1px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.case-sep { opacity: 0.5; }
+
+.case-status {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  border: 1px solid currentColor;
+}
+.case-status[data-status="draft"] { color: var(--cf-blue); }
+.case-status[data-status="resolved"] { color: var(--cf-green); }
+.case-status[data-status="error"] { color: var(--cf-red); }
+
+.case-meta {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
+
+/* ---- Layout ---------------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.col {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.col-left { border-right: 1px solid var(--hairline); }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .col-left { border-right: none; border-bottom: 1px solid var(--hairline); }
+}
+
+.block { display: flex; flex-direction: column; gap: 8px; }
+
+/* ---- Kickers & hints ------------------------------------------------------- */
+
+.kicker {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--vscode-descriptionForeground, var(--vscode-foreground));
+  opacity: 0.85;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+  opacity: 0.9;
+}
+
+.hint code {
+  font-family: var(--vscode-editor-font-family, monospace);
+  background: var(--vscode-textCodeBlock-background, rgba(128,128,128,0.15));
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.req { color: var(--cf-blue-deep); font-weight: 600; }
+
+/* ---- Inputs ---------------------------------------------------------------- */
+
+.input-area {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  padding: 10px 12px;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--hairline));
+  border-radius: var(--radius);
+  outline: none;
+}
+.input-area:focus { border-color: var(--vscode-focusBorder); }
+
+.regex-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--hairline));
+  border-radius: var(--radius);
+}
+.regex-row:focus-within { border-color: var(--vscode-focusBorder); }
+
+.regex-delim { color: var(--cf-blue); opacity: 0.8; user-select: none; }
+
+.regex-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--vscode-input-foreground);
+}
+
+.regex-error {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  color: var(--cf-red);
+  padding: 2px 2px 0;
+}
+
+/* ---- Match preview (signature element) ------------------------------------ */
+
+.match-preview {
+  min-height: 80px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 10px 12px;
+  background: var(--vscode-textCodeBlock-background, var(--vscode-input-background));
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.preview-line { display: block; }
+.preview-line.no-match { opacity: 0.4; }
+
+.cap {
+  border-radius: 2px;
+  padding: 0 1px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: filter 0.1s ease;
+}
+.cap:hover { filter: brightness(1.15); }
+.cap.assigned { border-bottom-style: solid; font-weight: 600; }
+
+/* per-group tints, applied at low alpha over the editor bg */
+.cap.g1 { background: color-mix(in srgb, var(--grp-1) 26%, transparent); border-bottom-color: var(--grp-1); }
+.cap.g2 { background: color-mix(in srgb, var(--grp-2) 26%, transparent); border-bottom-color: var(--grp-2); }
+.cap.g3 { background: color-mix(in srgb, var(--grp-3) 26%, transparent); border-bottom-color: var(--grp-3); }
+.cap.g4 { background: color-mix(in srgb, var(--grp-4) 26%, transparent); border-bottom-color: var(--grp-4); }
+.cap.g5 { background: color-mix(in srgb, var(--grp-5) 26%, transparent); border-bottom-color: var(--grp-5); }
+.cap.g6 { background: color-mix(in srgb, var(--grp-6) 26%, transparent); border-bottom-color: var(--grp-6); }
+.cap.g7 { background: color-mix(in srgb, var(--grp-7) 26%, transparent); border-bottom-color: var(--grp-7); }
+.cap.g8 { background: color-mix(in srgb, var(--grp-8) 26%, transparent); border-bottom-color: var(--grp-8); }
+
+/* ---- Capture-group mapping ------------------------------------------------- */
+
+.group-list { display: flex; flex-direction: column; gap: 8px; }
+
+.group-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--vscode-editor-background);
+}
+
+.group-badge {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.group-badge.g1 { background: var(--grp-1); }
+.group-badge.g2 { background: var(--grp-2); }
+.group-badge.g3 { background: var(--grp-3); }
+.group-badge.g4 { background: var(--grp-4); }
+.group-badge.g5 { background: var(--grp-5); }
+.group-badge.g6 { background: var(--grp-6); }
+.group-badge.g7 { background: var(--grp-7); }
+.group-badge.g8 { background: var(--grp-8); }
+
+.group-sample {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.group-role {
+  flex-shrink: 0;
+  padding: 4px 6px;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--hairline));
+  border-radius: var(--radius);
+  outline: none;
+}
+.group-role:focus { border-color: var(--vscode-focusBorder); }
+
+.group-empty {
+  font-size: 12px;
+  opacity: 0.6;
+  padding: 8px 2px;
+}
+
+/* ---- Options --------------------------------------------------------------- */
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+
+.opt {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.opt-label { font-size: 12px; opacity: 0.9; }
+
+.opt-input {
+  padding: 5px 8px;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--hairline));
+  border-radius: var(--radius);
+  outline: none;
+}
+.opt-input:focus { border-color: var(--vscode-focusBorder); }
+
+/* ---- Output ---------------------------------------------------------------- */
+
+.block-output { flex: 1; }
+
+.output-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.output-actions { display: flex; gap: 8px; }
+
+.btn {
+  font-family: var(--vscode-font-family);
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--vscode-button-border, transparent);
+  color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+  background: var(--vscode-button-secondaryBackground, rgba(128,128,128,0.15));
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { background: var(--vscode-button-secondaryHoverBackground, rgba(128,128,128,0.25)); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 1px; }
+
+.btn-accent {
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+}
+.btn-accent:hover:not(:disabled) { background: var(--vscode-button-hoverBackground); }
+
+.output {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  background: var(--vscode-textCodeBlock-background, var(--vscode-input-background));
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  overflow: auto;
+  white-space: pre;
+}
+.output.resolved { border-color: color-mix(in srgb, var(--cf-green) 55%, var(--hairline)); }
+
+.output-empty {
+  margin-top: 4px;
+  padding: 24px 14px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius);
+}
+.output-empty strong { color: var(--cf-blue-deep); }
+
+/* JSON syntax tints (subtle, theme-independent) */
+.tok-key { color: var(--grp-1); }
+.tok-str { color: var(--cf-green); }
+.tok-num { color: var(--grp-4); }
+.tok-punct { opacity: 0.6; }

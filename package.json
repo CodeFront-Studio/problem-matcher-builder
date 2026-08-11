@@ -1,0 +1,45 @@
+{
+  "name": "problem-matcher-builder",
+  "displayName": "Problem Matcher Builder",
+  "description": "Paste your CLI's error output, tag the capture groups, get a working tasks.json problem matcher back — correctly escaped, no regex101 round-trips.",
+  "version": "0.1.0",
+  "publisher": "codefront-studio",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "problemMatcher",
+    "tasks.json",
+    "regex",
+    "build",
+    "linter"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0a1420",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeFront-Studio/problem-matcher-builder"
+  },
+  "homepage": "https://codefrontstudio.com",
+  "activationEvents": [],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "problemMatcherBuilder.open",
+        "title": "Problem Matcher Builder: Open Builder",
+        "category": "Problem Matcher Builder"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node src/serializer.test.js"
+  },
+  "license": "MIT"
+}
